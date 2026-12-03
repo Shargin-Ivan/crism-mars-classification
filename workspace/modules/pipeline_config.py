@@ -96,11 +96,13 @@ class N2N4MSpec:
 class LWNetSpec:
     patch_size: int = 19
     batch_size: int = 64
+    border_policy: str = 'bundle'
 
     def __post_init__(self):
         integer(self.patch_size, 'patch_size', 1)
         require(self.patch_size % 2 == 1, 'patch_size must be odd')
         integer(self.batch_size, 'LWNet batch_size', 1)
+        require(self.border_policy in ('bundle', 'reflect', 'reject'), 'Unknown LWNet border_policy')
 
 
 @dataclass(frozen=True)
@@ -198,6 +200,9 @@ def config_from_dict(document, *, require_ready=False):
     for name in ('scene_manifest', 'taxonomy'):
         data[name] = _reference(data[name], name)
     for name, cls in _SECTIONS.items():
+        if name == 'lwnet' and isinstance(data[name], dict):
+            # Earlier profiles always used the policy pinned in preprocessing.json.
+            data[name] = {'border_policy': 'bundle', **data[name]}
         section = _object(data[name], cls, name)
         if name == 'resources':
             section = {k: _reference(v, f'resources.{k}') for k, v in section.items()}

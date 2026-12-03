@@ -80,11 +80,18 @@ class HCFullAxisInferenceTests(unittest.TestCase):
             return result
 
         def check_classifications(view, suffix, expected_cube, label):
+            centers = iter(zip(*np.nonzero(valid.any(axis=-1))))
+            padding = ((6, 6), (6, 6), (0, 0))
+            expected_masks = np.pad(valid, padding, mode='reflect')
+            expected_values = np.pad(np.where(valid, expected_cube, 0), padding, mode='reflect')
             def classifier(values, masks):
-                # The 13x13 fixture has one eligible patch, including the partially missing pixel.
-                np.testing.assert_array_equal(masks[0, 0], valid.transpose(2, 0, 1))
-                np.testing.assert_array_equal(values[0, 0], np.where(valid, expected_cube, 0).transpose(2, 0, 1))
-                return np.log([[.9, .1] if values[0, 0, unseen, 6, 6].mean() < 4 else [.1, .9]])
+                for value, mask in zip(values, masks):
+                    row, col = next(centers)
+                    patch = np.s_[row:row + 13, col:col + 13]
+                    np.testing.assert_array_equal(mask[0], expected_masks[patch].transpose(2, 0, 1))
+                    np.testing.assert_array_equal(value[0], expected_values[patch].transpose(2, 0, 1))
+                signal = values[:, 0, unseen, 6, 6].mean(axis=1)
+                return np.log(np.where(signal[:, None] < 4, [.9, .1], [.1, .9]))
 
             sam_dir = root / f'sam_{suffix}'
             lw_dir = root / f'lwnet_{suffix}'
@@ -94,7 +101,7 @@ class HCFullAxisInferenceTests(unittest.TestCase):
                                     branch_id=lw_dir.name, spec=LWNetSpec(13))
             self.assertEqual(read_json(lw_dir / 'manifest.json')['parameters']['model']
                              ['stage2_unseen_channel_indices'], np.flatnonzero(unseen).tolist())
-            for result, folder, accepted in ((sam, sam_dir, 168), (lw, lw_dir, 1)):
+            for result, folder, accepted in ((sam, sam_dir, 168), (lw, lw_dir, 168)):
                 labels = np.load(folder / result.class_map.path)
                 gt = np.full(labels.shape, label)
                 roi = valid.any(axis=-1)

@@ -12,7 +12,7 @@ import numpy as np
 from modules.cube_adapters.common import AdapterUnavailable
 from modules.data_preparation import SceneManifest
 from modules.pipeline_contracts import (
-    ArtifactRef, ContractError, ModelBundle, ReferenceLibrary, SpectralAxis, Taxonomy, contract_dict,
+    ArtifactRef, ContractError, ModelBundle, ReferenceLibrary, RejectionReason, SpectralAxis, Taxonomy, contract_dict,
 )
 from modules.pipeline_run_store import validate_manifest
 from modules.resource_store import array_reference, read_json, sha256_file
@@ -74,7 +74,7 @@ class PipelineRunnerTests(unittest.TestCase):
                           fill_value=0, min_valid_bands=2, min_valid_fraction=.5,
                           output_kind='normalized_spectrum' if algorithm == 'n2n4m' else 'logits')
         if algorithm == 'lwnet':
-            parameters.update(patch_size=3, border_policy='reflect', min_patch_valid_fraction=0)
+            parameters.update(patch_size=3, border_policy='reject', min_patch_valid_fraction=0)
         write_manifest(folder / 'preprocess.json', dict(schema_version=1, scaler=None, parameters=parameters))
         write_manifest(folder / 'training.json', dict(synthetic_fixture=True, trained=False))
         refs = [ArtifactRef(algorithm + '_' + name, name, sha256_file(folder / name))
@@ -143,6 +143,29 @@ class PipelineRunnerTests(unittest.TestCase):
         self.assertEqual(execution['stages']['n2n4m']['status'], 'failed')
         for branch, outcome in document['branches'].items():
             self.assertEqual(outcome['status'], 'skipped' if branch.endswith('denoised') else 'completed')
+
+    def test_border_policy_with_frozen_classifier_in_both_branches(self):
+        config = read_json(self.config)
+        for requested in ('reflect', 'reject', None):
+            with self.subTest(requested=requested):
+                if requested is None:
+                    del config['lwnet']['border_policy']
+                else:
+                    config['lwnet']['border_policy'] = requested
+                write_manifest(self.config, config)
+                run = self.run_pipeline()
+                effective = requested or 'reject'
+                expected = np.full((3, 3), RejectionReason.NONE if effective == 'reflect'
+                                   else RejectionReason.PATCH_BORDER)
+                expected[0, 0] = RejectionReason.EMPTY_PIXEL
+                expected[1, 1] = RejectionReason.NONE
+                for branch in ('lwnet_original', 'lwnet_denoised'):
+                    folder = run / 'maps' / branch
+                    details = read_json(folder / 'manifest.json')
+                    np.testing.assert_array_equal(np.load(folder / details['result']['rejection_reason']['path']),
+                                                  expected)
+                    self.assertEqual(details['parameters']['border_policy'], effective)
+                    self.assertEqual(details['parameters']['model']['border_policy'], 'reject')
 
     def test_classifier_failure_is_independent(self):
         from modules import pipeline_runner as runner
