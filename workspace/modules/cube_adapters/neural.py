@@ -104,6 +104,7 @@ def classify_lwnet(view, bundle_ref, resource_base, taxonomy, output_dir, *,
     check_classifier_input(view, branch_id, 'lwnet', taxonomy, plan.bundle.taxonomy)
     h, w, channels = view.cube.shape
     half = spec.patch_size // 2
+    border_policy = plan.parameters['border_policy'] if spec.border_policy == 'bundle' else spec.border_policy
     labels = np.full((h, w), -1, dtype=np.int32)
     reasons = np.full((h, w), int(Reason.INSUFFICIENT_COVERAGE), dtype=np.uint8)
     center_counts = view.valid_samples.sum(axis=2)
@@ -137,7 +138,7 @@ def classify_lwnet(view, bundle_ref, resource_base, taxonomy, output_dir, *,
             for column in range(w):
                 if center_counts[row, column] < required:
                     continue
-                if plan.parameters['border_policy'] == 'reject' and (
+                if border_policy == 'reject' and (
                         row < half or row >= h - half or column < half or column >= w - half):
                     reasons[row, column] = int(Reason.PATCH_BORDER)
                     continue
@@ -155,5 +156,6 @@ def classify_lwnet(view, bundle_ref, resource_base, taxonomy, output_dir, *,
                     flush()
         flush()
         return save_classification(path, view, branch_id, plan.resource_ref, taxonomy, labels, reasons,
-                                   view.good_channels, {'model': plan.parameters, 'spec': contract_dict(spec),
+                                   view.good_channels, {'model': plan.parameters, 'border_policy': border_policy,
+                                                        'spec': contract_dict(spec),
                                                         'execution': contract_dict(execution), 'channels': channels})

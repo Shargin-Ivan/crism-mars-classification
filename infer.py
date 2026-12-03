@@ -10,7 +10,11 @@ from modules.run_store import read_run_manifest
 from modules.resource_store import ResourceStore
 
 
-def profile(version, scene):
+def profile(version, scene, border_policy=None):
+    if border_policy is not None and (
+        version == "standard" or border_policy not in ("reflect", "reject")
+    ):
+        raise ValueError("Border override requires mineral weights and reflect or reject")
     config = experiment.base_config(scene)
     if version == "standard":
         return config
@@ -31,6 +35,7 @@ def profile(version, scene):
             "sha256": experiment.digest(path),
         }
     config["n2n4m"]["batch_size"] = 128
+    config["lwnet"]["border_policy"] = border_policy or "reflect"
     return config
 
 
@@ -41,9 +46,13 @@ def main():
     parser.add_argument("--device", choices=("cpu", "cuda:0"), default="cuda:0")
     parser.add_argument("--lwnet-batch", type=int)
     parser.add_argument("--n2n4m-batch", type=int)
+    parser.add_argument("--border-policy", choices=("reflect", "reject"),
+                        help="Mineral LWNet only: reflect (default) or historical reject")
     parser.add_argument("--check", action="store_true", help="Verify model references without classifying the cube")
     args = parser.parse_args()
-    config = profile(args.weights, args.scene)
+    if args.weights == "standard" and args.border_policy is not None:
+        parser.error("--border-policy applies only to fine-tuned mineral LWNet")
+    config = profile(args.weights, args.scene, args.border_policy)
     config["execution"].update(device=args.device, gpu_allowed=args.device != "cpu")
     for name, batch in (("n2n4m", args.n2n4m_batch), ("lwnet", args.lwnet_batch)):
         if batch is not None:

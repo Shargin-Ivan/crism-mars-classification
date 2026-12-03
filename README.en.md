@@ -8,6 +8,8 @@ On the held-out Holden Crater image, the original N2N4M denoiser followed by the
 
 [Maps and metrics](results/README.md) · [Data for release v1.0.0](https://github.com/Shargin-Ivan/crism-mars-classification/releases/tag/v1.0.0) · [Training and execution guide in Russian](docs/RUN.md) · [Sources](docs/SOURCES.md)
 
+A boundary experiment using the same 50 + 50 weights increased raw-cube LWNet accuracy to 37.91%. After N2N4M it stayed at 3.98%. The tables below report the historical v1.0.0 runs. [Boundary maps, results and reproduction](results/holden_edges/README.en.md)
+
 ## Data and processing
 
 CRISM is the Compact Reconnaissance Imaging Spectrometer for Mars. The pipeline reads a complete image cube with its I/F measurements, wavelengths, detector assignments and masks for missing values. SAM and LWNet each classify the original cube. N2N4M runs once, and both classifiers then process the same denoised cube. All four maps share the input spatial grid. The outputs include the class IDs, prediction masks, reasons for rejection, channels used and run configuration.

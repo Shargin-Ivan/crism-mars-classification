@@ -144,7 +144,7 @@ def _export_bundle(run_path, scene_manifest_path, *, scene_policy=None):
                  'Invalid class_names')
         patch = params.get('patch_size')
         _require(type(patch) is int and patch >= 13 and patch % 2 == 1, 'Invalid LWNet patch_size')
-        preprocessing.update(patch_size=patch, border_policy='reject', min_patch_valid_fraction=0.5)
+        preprocessing.update(patch_size=patch, border_policy='reflect', min_patch_valid_fraction=0.5)
         version = hashlib.sha256(json.dumps(names, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()[:12]
         taxonomy = dict(taxonomy_id='finetuning_classes', version=version, class_names=names)
         class_ids = list(range(len(names)))

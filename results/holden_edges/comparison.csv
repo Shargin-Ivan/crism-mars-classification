@@ -1,0 +1,5 @@
+epochs,branch,gt_total,border_gt,reject_correct,reflect_correct,border_correct,reject_gt_answers,reflect_gt_answers
+25,lwnet_original,20090,1493,5015,6494,1479,18597,20090
+25,lwnet_denoised,20090,1493,241,241,0,18597,20090
+50,lwnet_original,20090,1493,6124,7617,1493,18597,20090
+50,lwnet_denoised,20090,1493,800,800,0,18597,20090

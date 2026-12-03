@@ -1,0 +1,21 @@
+{
+  "scene": "FRT0000580C",
+  "array_order": "C",
+  "padding": "reflect",
+  "patch_size": 19,
+  "border_sha256": "36353fd5cd6b8661efca192126e8acb345652035be707fb56dee152d490afe80",
+  "series": {
+    "25": {
+      "archive_sha256": "85965e4e6fb1de975622c643d9367d91013d56858c900c227a315918620fdac8",
+      "run_id": "20261122T140347.774053Z_8aed8aa6",
+      "lwnet_bundle_sha256": "aab92c63a0f919b09d01957655331eae5856c084c60e4035e6efd3ac526183bf",
+      "n2n4m_bundle_sha256": "d8722c59269c01976ec622cc9a09e8369afe1d1d6cf2b23932ec3adac8cd98b9"
+    },
+    "50": {
+      "archive_sha256": "a5ec50873e6e8e75141d6a18a13c1562e6a03cc9a0db3de7165a3784c92aa23e",
+      "run_id": "20261122T170929.417665Z_209315b0",
+      "lwnet_bundle_sha256": "1ce70d6dcbd01cd2656cd88384c301d8cd38daa4608613d4fd703be1f78fa2cd",
+      "n2n4m_bundle_sha256": "406ac0c273c124a319a226e50e3796677cce2535e480328ea3e3d2a513e0949f"
+    }
+  }
+}

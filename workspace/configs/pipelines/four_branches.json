@@ -33,7 +33,7 @@
     "min_valid_fraction": 0.5
   },
   "n2n4m": {"batch_size": 1000},
-  "lwnet": {"patch_size": 19, "batch_size": 64},
+  "lwnet": {"patch_size": 19, "batch_size": 64, "border_policy": "reflect"},
   "evaluation": {
     "ground_truth": null,
     "protocol": "fixed_roi_v1",

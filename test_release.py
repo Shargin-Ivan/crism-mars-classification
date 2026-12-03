@@ -47,10 +47,18 @@ class ReleaseTests(unittest.TestCase):
         for version in ("standard", "25", "50"):
             for scene in experiment.SCENES:
                 cfg = profile(version, scene)
+                expected = "bundle" if version == "standard" else "reflect"
+                self.assertEqual(cfg["lwnet"]["border_policy"], expected)
                 for model in experiment.MODELS:
                     reference = decode_contract(ArtifactRef, cfg["resources"][model + "_bundle"])
                     bundle = store.model_bundle(reference, algorithm=model)
                     self.assertEqual(bundle.algorithm, model)
+
+    def test_historical_mineral_border_policy(self):
+        cfg = profile("50", "hymars_hc", "reject")
+        self.assertEqual(cfg["lwnet"]["border_policy"], "reject")
+        with self.assertRaisesRegex(ValueError, "mineral weights"):
+            profile("standard", "hymars_hc", "reflect")
 
     def test_frozen_reference(self):
         steps = frozen_reference.verified_steps(experiment.HERE / "reference25")
