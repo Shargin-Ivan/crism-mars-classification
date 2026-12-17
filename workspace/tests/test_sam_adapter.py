@@ -10,7 +10,7 @@ from modules.cube_adapters.common import AdapterUnavailable, CubeView
 from modules.cube_adapters.sam import _align_references, classify_sam
 from modules.pipeline_config import SamSpec
 from modules.pipeline_contracts import (
-    ArtifactRef, ContractError, PreparedCube, ReferenceLibrary, SpectralAxis, Taxonomy, contract_dict,
+    ArtifactRef, ContractError, PreparedCube, ReferenceLibrary, RejectionReason, SpectralAxis, Taxonomy, contract_dict,
 )
 from modules.resource_store import array_reference, read_json, sha256_file
 from modules.run_store import write_manifest
@@ -111,7 +111,45 @@ class SamAdapterTests(unittest.TestCase):
         self.assertEqual(labels[0, 0], -1)
         parameters = read_json(self.root / 'result/manifest.json')['parameters']
         self.assertAlmostEqual(parameters['supported_channel_fraction'], 3 / 9)
-        self.assertEqual(parameters['sam'], contract_dict(SamSpec()))
+        self.assertEqual(parameters['sam'], {'threshold_radians': .15, 'min_valid_bands': 2,
+                                             'min_valid_fraction': .5})
+
+    def test_preservation_changes_denoised_sam_and_keeps_original_branch_and_library_grid(self):
+        grid = SpectralAxis((0, 1, 2, 3), (1000., 1005., 3600., 3900.),
+                            ('S', 'S', 'L', 'L'), (0, 0, 1, 2))
+        original = self.view([[[1, 1, 3, 1], [np.nan] * 4]], grid)
+        values = np.array([[[1, 4, 1, 2], [np.nan] * 4]], dtype=np.float32)
+        denoised = replace(original, cube=values, cube_ref=self.array('output', values), stage='denoised',
+                           original_cube=original.cube, processed_mask=original.valid_samples)
+        library = self.library([[1, 1, 3, 1], [1, 4, 1, 2], [1, 4, 3, 2]], grid, [0, 1, 2])
+        enabled = SamSpec(preserve_l_3600_3900_nm=True)
+        for name, view, branch, spec, expected in (
+                ('raw', original, 'sam_original', enabled, 0),
+                ('full', denoised, 'sam_denoised', SamSpec(), 1),
+                ('preserved', denoised, 'sam_denoised', enabled, 2)):
+            result, labels, reasons = self.run_sam(view, library, name, branch_id=branch, spec=spec, batch_size=1)
+            np.testing.assert_array_equal(labels, [[expected, -1]])
+            self.assertEqual(reasons[0, 1], RejectionReason.EMPTY_PIXEL)
+            np.testing.assert_array_equal(np.load(self.root / name / result.used_channels.path), [True] * 4)
+            parameters = read_json(self.root / name / 'manifest.json')['parameters']
+            if name == 'preserved':
+                self.assertEqual(parameters['preserved_source_channel_indices'], [2])
+                self.assertEqual(parameters['original_cube']['sha256'], original.cube_ref.sha256)
+            else:
+                self.assertNotIn('preserved_source_channel_indices', parameters)
+        np.testing.assert_array_equal(denoised.cube[0, 0], [1, 4, 1, 2])
+
+    def test_sam_preservation_on_a_grid_outside_the_interval_is_a_noop(self):
+        grid = axis([1000, 1005])
+        original = self.view([[[1, 2]]], grid)
+        values = np.array([[[2, 1]]], dtype=np.float32)
+        denoised = replace(original, stage='denoised', cube=values, cube_ref=self.array('output', values))
+        library = self.library([[1, 2], [2, 1]], grid, [0, 1])
+        _, labels, _ = self.run_sam(denoised, library, branch_id='sam_denoised',
+                                    spec=SamSpec(preserve_l_3600_3900_nm=True))
+        np.testing.assert_array_equal(labels, [[1]])
+        self.assertEqual(read_json(self.root / 'result/manifest.json')['parameters']
+                         ['preserved_source_channel_indices'], [])
 
     def test_incompatible_inputs_fail_before_output(self):
         grid = axis([1000, 1005])

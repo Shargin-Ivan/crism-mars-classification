@@ -84,6 +84,8 @@ class CubeView:
     valid_samples: np.ndarray
     good_channels: np.ndarray
     stage: str
+    original_cube: np.ndarray | None = None
+    processed_mask: np.ndarray | None = None
 
     def __post_init__(self):
         require(self.stage in ('prepared', 'denoised'), 'Unknown cube processing stage')
@@ -132,7 +134,8 @@ def open_denoised(original, root):
         result.validate_arrays(original.cube, original.valid_samples, cube, original.valid_samples,
                                denoised_mask, good_channels=original.good_channels)
         yield CubeView(original.prepared, absolute_ref(result.cube, root), original.valid_ref,
-                       cube, original.valid_samples, original.good_channels, 'denoised')
+                       cube, original.valid_samples, original.good_channels, 'denoised',
+                       original.cube, denoised_mask)
 
 
 def check_classifier_input(view, branch_id, classifier, taxonomy, resource_taxonomy):

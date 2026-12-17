@@ -28,7 +28,7 @@ class PipelineRunnerTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(dir=temporary)
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.axis = SpectralAxis((0, 1, 2, 3), (1000, 1006, 1000, 1006),
+        self.axis = SpectralAxis((0, 1, 2, 3), (1000, 1006, 3894, 3900),
                                  ('S', 'S', 'L', 'L'), (0, 0, 1, 1))
         self.taxonomy = Taxonomy('synthetic', '1', ('A', 'B'))
         self.values = np.ones((3, 3, 4), dtype=np.float32)
@@ -144,9 +144,32 @@ class PipelineRunnerTests(unittest.TestCase):
         for branch, outcome in document['branches'].items():
             self.assertEqual(outcome['status'], 'skipped' if branch.endswith('denoised') else 'completed')
 
+    def test_residual_strength_only_changes_denoised_sam_input(self):
+        from modules.pipeline_runner import run_pipeline
+
+        def backend(plan, view, execution):
+            if plan.bundle.algorithm == 'n2n4m':
+                return lambda values, valid: np.tile(np.arange(1, 5, dtype=np.float32), (len(values), 1))
+            return self.backend(plan, view, execution)
+
+        config = read_json(self.config)
+        for alpha, expected_class in ((0, 0), (.25, -1), (1, 1)):
+            with self.subTest(alpha=alpha):
+                config['sam']['denoised_alpha'] = alpha
+                write_manifest(self.config, config)
+                with patch('modules.cube_adapters.neural.load_backend', side_effect=backend):
+                    run = run_pipeline(self.config)
+                self.assertEqual(self.manifests(run)[0]['status'], 'completed')
+                for branch, expected in (('sam_original', 0), ('sam_denoised', expected_class)):
+                    labels = np.load(run / 'maps' / branch / 'class_map.npy')
+                    self.assertEqual(labels[0, 1], expected)
+                    self.assertEqual(labels[0, 0], -1)
+                saved = np.load(run / 'processed/n2n4m/cube.npy')
+                np.testing.assert_array_equal(saved[0, 1], [1, 2, 3, 4])
+
     def test_border_policy_with_frozen_classifier_in_both_branches(self):
         config = read_json(self.config)
-        for requested in ('reflect', 'reject', None):
+        for requested, effective in [('reflect', 'reflect'), ('reject', 'reject'), ('bundle', 'reject'), (None, 'reflect')]:
             with self.subTest(requested=requested):
                 if requested is None:
                     del config['lwnet']['border_policy']
@@ -154,7 +177,6 @@ class PipelineRunnerTests(unittest.TestCase):
                     config['lwnet']['border_policy'] = requested
                 write_manifest(self.config, config)
                 run = self.run_pipeline()
-                effective = requested or 'reject'
                 expected = np.full((3, 3), RejectionReason.NONE if effective == 'reflect'
                                    else RejectionReason.PATCH_BORDER)
                 expected[0, 0] = RejectionReason.EMPTY_PIXEL

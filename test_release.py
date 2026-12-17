@@ -47,18 +47,57 @@ class ReleaseTests(unittest.TestCase):
         for version in ("standard", "25", "50"):
             for scene in experiment.SCENES:
                 cfg = profile(version, scene)
-                expected = "bundle" if version == "standard" else "reflect"
+                expected = "reflect"
                 self.assertEqual(cfg["lwnet"]["border_policy"], expected)
                 for model in experiment.MODELS:
                     reference = decode_contract(ArtifactRef, cfg["resources"][model + "_bundle"])
                     bundle = store.model_bundle(reference, algorithm=model)
                     self.assertEqual(bundle.algorithm, model)
 
+    def test_preservation_is_opt_in_for_both_classifiers(self):
+        for weights in ("25", "50"):
+            base = profile(weights, "hymars_hc")
+            protected = profile(weights, "hymars_hc", preserve_l_band=True)
+            for name in ("sam", "lwnet"):
+                self.assertFalse(base[name]["preserve_l_3600_3900_nm"])
+                self.assertTrue(protected[name]["preserve_l_3600_3900_nm"])
+            self.assertEqual(base["resources"], protected["resources"])
+            self.assertEqual(base["n2n4m"], protected["n2n4m"])
+            self.assertEqual(protected["lwnet"]["border_policy"], "reflect")
+
     def test_historical_mineral_border_policy(self):
         cfg = profile("50", "hymars_hc", "reject")
         self.assertEqual(cfg["lwnet"]["border_policy"], "reject")
         with self.assertRaisesRegex(ValueError, "mineral weights"):
             profile("standard", "hymars_hc", "reflect")
+
+    def test_control_reuses_cube_and_preserves_run(self):
+        from runpy import run_path
+        from infer import paired_control
+        from modules.resource_store import read_json
+        from modules.run_store import write_manifest
+
+        fixture = run_path(str(experiment.WORK / "tests/test_pipeline_runner.py"))["PipelineRunnerTests"]()
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        cfg = read_json(fixture.config)
+        for algorithm in ("sam", "lwnet"):
+            cfg[algorithm]["preserve_l_3600_3900_nm"] = True
+        write_manifest(fixture.config, cfg)
+        run = fixture.run_pipeline()
+        self.assertEqual(fixture.manifests(run)[0]["status"], "completed")
+        with patch("modules.cube_adapters.neural.load_backend", side_effect=fixture.backend):
+            folder = paired_control(run)
+        for branch in ("sam_denoised", "lwnet_denoised"):
+            full = read_json(run / "maps" / branch / "manifest.json")
+            control = read_json(folder / branch / "manifest.json")
+            for key in ("input_cube", "resource"):
+                self.assertEqual(full["result"][key], control["result"][key])
+            self.assertEqual(full["parameters"]["preserved_source_channel_indices"], [2])
+            self.assertFalse(control["parameters"].get("preserved_source_channel_indices"))
+        self.assertEqual(fixture.manifests(run)[0]["status"], "completed")
+        with self.assertRaises(FileExistsError):
+            paired_control(run)
 
     def test_frozen_reference(self):
         steps = frozen_reference.verified_steps(experiment.HERE / "reference25")

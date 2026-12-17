@@ -1,0 +1,175 @@
+version,lower_nm,intervals_nm,direction,from_ref_index,from_class_id,from_name,from_rejection_reason,to_ref_index,to_class_id,to_name,to_rejection_reason,gt_id,gt_name,count
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,13,33,High Ca Pyroxene,0,9,Serpentine,2209
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,33,High Ca Pyroxene,2208
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,20,22,Margarite,0,9,Serpentine,2054
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,7,Prehnite,564
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,23,Analcime,264
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,7,Prehnite,194
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,38,Plagioclase,131
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,9,Serpentine,81
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,38,Plagioclase,68
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,22,Margarite,44
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,33,High Ca Pyroxene,28
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,7,Prehnite,22
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,7,Prehnite,3
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,7,Prehnite,2
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,16,21,Illite/Muscovite,0,25,38,Plagioclase,0,38,Plagioclase,1
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,38,Plagioclase,1
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,20,22,Margarite,0,27,9,Serpentine,0,9,Serpentine,4443
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,4234
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,27,9,Serpentine,0,9,Serpentine,769
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,9,Serpentine,403
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,7,Prehnite,279
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,7,Prehnite,192
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,20,22,Margarite,0,22,Margarite,149
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,23,Analcime,142
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,66
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,7,Prehnite,38
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,38,Plagioclase,31
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,22,Margarite,10
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,38,Plagioclase,5
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,38,Plagioclase,5
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,38,Plagioclase,3
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,16,21,Illite/Muscovite,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,3
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,7,Prehnite,2
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,25,38,Plagioclase,0,38,Plagioclase,2
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,7,Prehnite,2
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,22,Margarite,1
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,25,38,Plagioclase,0,33,High Ca Pyroxene,1
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,38,Plagioclase,1
+epochs25,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,33,High Ca Pyroxene,1
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,33,High Ca Pyroxene,5382
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,13,33,High Ca Pyroxene,0,9,Serpentine,4604
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,20,22,Margarite,0,9,Serpentine,2005
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,7,Prehnite,559
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,23,Analcime,344
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,9,Serpentine,302
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,7,Prehnite,230
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,38,Plagioclase,129
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,22,Margarite,113
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,4,35,Chloride,0,22,Margarite,60
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,4,35,Chloride,0,22,Margarite,37
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,33,High Ca Pyroxene,28
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,38,Plagioclase,27
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,7,Prehnite,11
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,7,Prehnite,4
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,16,21,Illite/Muscovite,0,33,High Ca Pyroxene,3
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,38,Plagioclase,3
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,7,Prehnite,2
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,16,21,Illite/Muscovite,0,25,38,Plagioclase,0,38,Plagioclase,1
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,20,22,Margarite,0,27,9,Serpentine,0,9,Serpentine,5793
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,4466
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,27,9,Serpentine,0,9,Serpentine,1230
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,9,Serpentine,619
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,7,Prehnite,302
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,7,Prehnite,293
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,20,22,Margarite,0,22,Margarite,150
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,23,Analcime,149
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,67
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,38,Plagioclase,22
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,7,Prehnite,21
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,22,Margarite,19
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,38,Plagioclase,10
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,7,Prehnite,8
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,7,Prehnite,7
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,38,Plagioclase,7
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,38,Plagioclase,5
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,7,Prehnite,4
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,16,21,Illite/Muscovite,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,3
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,25,38,Plagioclase,0,38,Plagioclase,2
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,38,Plagioclase,2
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,33,High Ca Pyroxene,2
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,38,Plagioclase,1
+epochs25,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,38,Plagioclase,1
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,33,High Ca Pyroxene,2606
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,13,33,High Ca Pyroxene,0,9,Serpentine,2504
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,20,22,Margarite,0,9,Serpentine,2315
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,7,Prehnite,574
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,23,Analcime,323
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,7,Prehnite,196
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,38,Plagioclase,131
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,9,Serpentine,90
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,38,Plagioclase,70
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,22,Margarite,50
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,33,High Ca Pyroxene,28
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,7,Prehnite,23
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,7,Prehnite,3
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,7,Prehnite,2
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,4,35,Chloride,0,22,Margarite,2
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,16,21,Illite/Muscovite,0,25,38,Plagioclase,0,38,Plagioclase,1
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,38,Plagioclase,1
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,4867
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,20,22,Margarite,0,27,9,Serpentine,0,9,Serpentine,4753
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,27,9,Serpentine,0,9,Serpentine,532
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,23,Analcime,445
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,9,Serpentine,428
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,20,22,Margarite,0,22,Margarite,223
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,7,Prehnite,175
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,38,Plagioclase,52
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,45
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,7,Prehnite,31
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,16,21,Illite/Muscovite,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,22
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,38,Plagioclase,21
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,7,Prehnite,19
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,33,High Ca Pyroxene,18
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,22,Margarite,15
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,7,Prehnite,12
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,20,22,Margarite,0,9,Serpentine,10
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,38,Plagioclase,6
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,38,Plagioclase,5
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,22,Margarite,5
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,38,Plagioclase,5
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,7,Prehnite,4
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,9,Serpentine,3
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,38,Plagioclase,2
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,7,Prehnite,2
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,13,33,High Ca Pyroxene,0,7,Prehnite,1
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,16,21,Illite/Muscovite,0,38,Plagioclase,1
+epochs50,3800,26:3803.33-3810|27:3830.02-3896.76,restore,26,7,Prehnite,0,13,33,High Ca Pyroxene,0,7,Prehnite,1
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,33,High Ca Pyroxene,5722
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,13,33,High Ca Pyroxene,0,9,Serpentine,4771
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,27,9,Serpentine,0,20,22,Margarite,0,9,Serpentine,1981
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,7,Prehnite,549
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,23,Analcime,432
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,9,Serpentine,327
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,7,Prehnite,247
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,38,Plagioclase,129
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,13,33,High Ca Pyroxene,0,22,Margarite,103
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,20,22,Margarite,0,4,35,Chloride,0,22,Margarite,75
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,4,35,Chloride,0,22,Margarite,58
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,25,38,Plagioclase,0,33,High Ca Pyroxene,28
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,38,Plagioclase,26
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,25,38,Plagioclase,0,7,Prehnite,8
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,2,23,Analcime,0,23,6,Mg-Smectite,0,7,Prehnite,4
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,16,21,Illite/Muscovite,0,33,High Ca Pyroxene,3
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,26,7,Prehnite,0,2,23,Analcime,0,38,Plagioclase,3
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,13,33,High Ca Pyroxene,0,25,38,Plagioclase,0,7,Prehnite,2
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,inject,16,21,Illite/Muscovite,0,25,38,Plagioclase,0,38,Plagioclase,1
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,20,22,Margarite,0,27,9,Serpentine,0,9,Serpentine,6376
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,5222
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,27,9,Serpentine,0,9,Serpentine,972
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,9,Serpentine,514
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,23,Analcime,472
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,7,Prehnite,292
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,20,22,Margarite,0,22,Margarite,228
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,45
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,7,Prehnite,36
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,38,Plagioclase,35
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,13,33,High Ca Pyroxene,0,20,22,Margarite,0,22,Margarite,29
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,16,21,Illite/Muscovite,0,13,33,High Ca Pyroxene,0,33,High Ca Pyroxene,22
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,38,Plagioclase,17
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,38,Plagioclase,15
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,20,22,Margarite,0,9,Serpentine,13
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,7,Prehnite,12
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,26,7,Prehnite,0,38,Plagioclase,11
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,26,7,Prehnite,0,38,Plagioclase,9
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,7,Prehnite,8
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,16,21,Illite/Muscovite,0,7,Prehnite,7
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,2,23,Analcime,0,7,Prehnite,7
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,2,23,Analcime,0,13,33,High Ca Pyroxene,0,7,Prehnite,3
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,16,21,Illite/Muscovite,0,33,High Ca Pyroxene,3
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,23,6,Mg-Smectite,0,2,23,Analcime,0,38,Plagioclase,2
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,38,Plagioclase,2
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,4,35,Chloride,0,16,21,Illite/Muscovite,0,38,Plagioclase,1
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,25,38,Plagioclase,0,13,33,High Ca Pyroxene,0,7,Prehnite,1
+epochs50,3600,24:3603.38-3703.31|25:3716.64-3723.31|26:3736.64-3810|27:3830.02-3896.76,restore,26,7,Prehnite,0,13,33,High Ca Pyroxene,0,7,Prehnite,1

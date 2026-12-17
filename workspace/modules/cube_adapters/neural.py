@@ -7,6 +7,7 @@ from modules.pipeline_config import ExecutionSpec, LWNetSpec, N2N4MSpec
 from modules.pipeline_contracts import DenoisingResult, RejectionReason as Reason, contract_dict, require
 from modules.resource_store import array_reference
 from .backends import load_backend, load_plan
+from .lwnet_input import lwnet_input
 from .common import (check_classifier_input, close_array, compatible, complete_result,
                      inference_range, output_directory, save_classification)
 
@@ -114,7 +115,10 @@ def classify_lwnet(view, bundle_ref, resource_base, taxonomy, output_dir, *,
     row_ids = np.pad(np.arange(h), half, mode='reflect')
     column_ids = np.pad(np.arange(w), half, mode='reflect')
     local_to_canonical = np.array(plan.bundle.output_class_ids, dtype=np.int32)
-    with output_directory(output_dir, 'classification') as path:
+    with (
+        output_directory(output_dir, 'classification') as path,
+        lwnet_input(view, branch_id, spec, path) as (cube, input_parameters),
+    ):
         features, masks, coordinates = [], [], []
         predict = None
 
@@ -147,7 +151,7 @@ def classify_lwnet(view, bundle_ref, resource_base, taxonomy, output_dir, *,
                 patch_mask = view.valid_samples[rows[:, None], columns[None, :], :]
                 if patch_mask.mean() < plan.parameters['min_patch_valid_fraction']:
                     continue
-                patch = view.cube[rows[:, None], columns[None, :], :]
+                patch = cube[rows[:, None], columns[None, :], :]
                 normalized = plan.normalize(patch, patch_mask)
                 features.append(np.ascontiguousarray(normalized.transpose(2, 0, 1)[None]))
                 masks.append(np.ascontiguousarray(patch_mask.transpose(2, 0, 1)[None]))
@@ -157,5 +161,5 @@ def classify_lwnet(view, bundle_ref, resource_base, taxonomy, output_dir, *,
         flush()
         return save_classification(path, view, branch_id, plan.resource_ref, taxonomy, labels, reasons,
                                    view.good_channels, {'model': plan.parameters, 'border_policy': border_policy,
-                                                        'spec': contract_dict(spec),
+                                                        **input_parameters,
                                                         'execution': contract_dict(execution), 'channels': channels})

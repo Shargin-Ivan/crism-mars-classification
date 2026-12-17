@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="770" viewBox="0 0 1420 770" role="img" aria-labelledby="title desc" font-family="Arial, DejaVu Sans, sans-serif">
+  <title id="title">Функциональная схема обработки данных CRISM</title>
+  <desc id="desc">Сплошные стрелки показывают передачу данных, штриховые — чтение из хранилищ. Штрихпунктирные линии объединяют запись результатов шести модулей. Точки обозначают соединения. Голубая заливка и пунктирная рамка выделяют модуль сохранения исходных значений.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 L2.4 5 Z" fill="black" />
+    </marker>
+  </defs>
+  <rect width="1420" height="770" fill="white" />
+  <rect x="266" y="14" width="1146" height="662" rx="25" stroke="black" stroke-width="1.2" stroke-dasharray="2 4" fill="none" />
+  <text x="839" y="38" font-size="18" text-anchor="middle" fill="black">
+    <tspan x="839" y="38">Подсистема обработки гиперспектральных данных CRISM</tspan>
+  </text>
+  <g id="connections" fill="none" stroke="black" stroke-width="1.6" stroke-linejoin="round">
+    <path id="source-I" d="M82 190 V321" marker-end="url(#arrow)">
+      <title>Кубы CRISM и разметка</title>
+    </path>
+    <path id="I-P" d="M158 374 H282" marker-end="url(#arrow)">
+      <title>Куб и метаданные</title>
+    </path>
+    <path id="I-A" d="M158 342 H183 V75 H1077 V320" stroke-dasharray="7 4" marker-end="url(#arrow)">
+      <title>Карты разметки и привязка координат (при наличии)</title>
+    </path>
+    <path id="P-fork" d="M400 374 H412">
+      <title>Общий подготовленный куб</title>
+    </path>
+    <path id="P-S" d="M412 374 V167 H598" marker-end="url(#arrow)">
+      <title>Подготовленный куб</title>
+    </path>
+    <path id="P-N" d="M412 374 V374 H598" marker-end="url(#arrow)">
+      <title>Подготовленный куб</title>
+    </path>
+    <path id="P-L" d="M412 374 V573 H598" marker-end="url(#arrow)">
+      <title>Подготовленный куб</title>
+    </path>
+    <path id="M-S" d="M903 305V216H662V184" marker-end="url(#arrow)">
+      <title>Куб после обработки модулем для SAM</title>
+    </path>
+    <path id="M-L" d="M903 403V437 M903 449V484H662V521" marker-end="url(#arrow)">
+      <title>Куб после обработки модулем для LWNet</title>
+    </path>
+    <path id="P-M" d="M412 259H811V305" marker-end="url(#arrow)"><title>Исходные значения подготовленного куба</title></path>
+    <path id="N-M" d="M762 354H787" marker-end="url(#arrow)"><title>Куб после шумоподавления</title></path>
+    <path id="S-A" d="M762 132 H1001 V320" marker-end="url(#arrow)">
+      <title>Две карты SAM и статусы ветвей</title>
+    </path>
+    <path id="L-A" d="M762 539 H1001 V388" marker-end="url(#arrow)">
+      <title>Две карты LWNet и статусы ветвей</title>
+    </path>
+    <path id="A-V" d="M1111 355 H1264" marker-end="url(#arrow)">
+      <title>Метрики и ссылки на данные</title>
+    </path>
+    <path id="R-trunk" d="M429 618 V579 M429 567 V380 M429 368 V265 M429 253 V173 M429 161 V126" stroke-dasharray="7 4">
+      <title>Чтение ресурсов моделей</title>
+    </path>
+    <path id="R-S" d="M429 126 H598" stroke-dasharray="7 4" marker-end="url(#arrow)">
+      <title>Эталоны MICA</title>
+    </path>
+    <path id="R-N" d="M429 333 H598" stroke-dasharray="7 4" marker-end="url(#arrow)">
+      <title>Веса и нормировка</title>
+    </path>
+    <path id="R-L" d="M429 534 H598" stroke-dasharray="7 4" marker-end="url(#arrow)">
+      <title>Веса и классы</title>
+    </path>
+    <path id="P-store" d="M311 388 V658 H974" stroke-dasharray="11 3 2 3">
+      <title>Запись куба после подготовки</title>
+    </path>
+    <path id="S-store" d="M762 177 H944 V533 M944 545 V658" stroke-dasharray="11 3 2 3">
+      <title>Запись карт и параметров SAM</title>
+    </path>
+    <path id="N-store" d="M724 388V443H944" stroke-dasharray="11 3 2 3">
+      <title>Запись куба и маски N2N4M</title>
+    </path>
+    <path id="L-store" d="M762 582 H944" stroke-dasharray="11 3 2 3">
+      <title>Запись карт и параметров LWNet</title>
+    </path>
+    <path id="A-store" d="M1045 388 V658" stroke-dasharray="11 3 2 3">
+      <title>Запись метрик и протокола</title>
+    </path>
+    <path id="V-store" d="M1276 388 V658 H974" stroke-dasharray="11 3 2 3">
+      <title>Запись графиков и отчёта</title>
+    </path>
+    <path id="store-O" d="M974 658 V700" stroke-dasharray="11 3 2 3" marker-end="url(#arrow)">
+      <title>Запись результатов</title>
+    </path>
+    <path id="O-V" d="M1115 731 H1383 V388" stroke-dasharray="7 4" marker-end="url(#arrow)">
+      <title>Чтение кубов, карт и метаданных</title>
+    </path>
+  </g>
+  <circle cx="412" cy="259" r="2.9" fill="black"/><g id="flow-labels"><text x="598" y="251" text-anchor="middle" font-size="15"><tspan x="598" y="251">Подготовленный куб</tspan></text>
+    <text x="89" y="247" font-size="15" text-anchor="start" fill="black">
+      <tspan x="89" y="247">Кубы CRISM</tspan>
+      <tspan x="89" y="264">и разметка</tspan>
+    </text>
+    <text x="215" y="350" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="215" y="350">Куб и</tspan>
+      <tspan x="215" y="367">метаданные</tspan>
+    </text>
+    <text x="819" y="67" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="819" y="67">Карты разметки и привязка координат (при наличии)</tspan>
+    </text>
+    <text x="513" y="160" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="513" y="160">Подготовленный куб</tspan>
+    </text>
+    <text x="513" y="367" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="513" y="367">Подготовленный куб</tspan>
+    </text>
+    <text x="513" y="566" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="513" y="566">Подготовленный куб</tspan>
+    </text>
+    <text x="782" y="207" text-anchor="middle" font-size="15"><tspan x="782" y="207">Куб после обработки</tspan></text>
+    <text x="782" y="475" text-anchor="middle" font-size="15"><tspan x="782" y="475">Куб после обработки</tspan></text>
+    <text x="852" y="102" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="852" y="102">Две карты SAM</tspan>
+      <tspan x="852" y="119">и статусы ветвей</tspan>
+    </text>
+    <text x="852" y="510" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="852" y="510">Две карты LWNet</tspan>
+      <tspan x="852" y="527">и статусы ветвей</tspan>
+    </text>
+    <text x="1188" y="329" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="1188" y="329">Метрики и</tspan>
+      <tspan x="1188" y="346">ссылки на данные</tspan>
+    </text>
+    <text x="518" y="119" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="518" y="119">Эталоны MICA</tspan>
+    </text>
+    <text x="518" y="326" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="518" y="326">Веса и нормировка</tspan>
+    </text>
+    <text x="518" y="527" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="518" y="527">Веса и классы</tspan>
+    </text>
+    <text x="319" y="451" font-size="15" text-anchor="start" fill="black">
+      <tspan x="319" y="451">Запись куба</tspan>
+      <tspan x="319" y="468">после</tspan>
+      <tspan x="319" y="485">подготовки</tspan>
+    </text>
+    <text x="849" y="151" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="849" y="151">Запись карт и</tspan>
+      <tspan x="849" y="168">параметров SAM</tspan>
+    </text>
+    <text x="810" y="419" text-anchor="middle" font-size="15"><tspan x="810" y="419">Запись куба и</tspan><tspan x="810" y="439">маски N2N4M</tspan></text>
+    <text x="853" y="560" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="853" y="560">Запись карт и</tspan>
+      <tspan x="853" y="577">параметров LWNet</tspan>
+    </text>
+    <text x="1057" y="464" font-size="15" text-anchor="start" fill="black">
+      <tspan x="1057" y="464">Запись метрик</tspan>
+      <tspan x="1057" y="481">и протокола</tspan>
+    </text>
+    <text x="1264" y="567" font-size="15" text-anchor="end" fill="black">
+      <tspan x="1264" y="567">Запись графиков</tspan>
+      <tspan x="1264" y="584">и отчёта</tspan>
+    </text>
+    <text x="962" y="694" font-size="15" text-anchor="end" fill="black">
+      <tspan x="962" y="694">Запись результатов</tspan>
+    </text>
+    <text x="1250" y="722" font-size="15" text-anchor="middle" fill="black">
+      <tspan x="1250" y="722">Чтение кубов, карт и метаданных</tspan>
+    </text>
+  </g>
+  <circle cx="412" cy="374" r="2.9" fill="black" />
+  <circle cx="429" cy="333" r="2.9" fill="black" />
+  <circle cx="429" cy="534" r="2.9" fill="black" />
+  <circle cx="944" cy="443" r="2.9" fill="black" />
+  <circle cx="944" cy="582" r="2.9" fill="black" />
+  <circle cx="944" cy="658" r="2.9" fill="black" />
+  <circle cx="1045" cy="658" r="2.9" fill="black" />
+  <circle cx="974" cy="658" r="2.9" fill="black" />
+  <g id="node-source">
+    <title>PDS Geosciences Node и другие источники</title>
+    <rect x="7" y="114" width="150" height="76" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="82.0" y="137.6" font-size="16" text-anchor="middle" fill="black">
+      <tspan x="82.0" y="137.6">PDS Geosciences</tspan>
+      <tspan x="82.0" y="157.6">Node и другие</tspan>
+      <tspan x="82.0" y="177.6">источники</tspan>
+    </text>
+  </g>
+  <g id="node-I">
+    <title>Хранилище исходных данных</title>
+    <path d="M6 329 A76.0 8 0 0 1 158 329 V384 A76.0 8 0 0 1 6 384 Z" fill="white" stroke="black" stroke-width="1.7" />
+    <path d="M6 329 A76.0 8 0 0 0 158 329" fill="none" stroke="black" stroke-width="1.15" />
+    <text x="82.0" y="356.1" font-size="16" text-anchor="middle" fill="black">
+      <tspan x="82.0" y="356.1">Хранилище</tspan>
+      <tspan x="82.0" y="376.1">исходных данных</tspan>
+    </text>
+  </g>
+  <g id="node-P">
+    <title>Подготовка данных</title>
+    <rect x="282" y="320" width="118" height="68" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="341.0" y="349.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="341.0" y="349.95">Подготовка</tspan>
+      <tspan x="341.0" y="369.95">данных</tspan>
+    </text>
+  </g>
+  <g id="node-S">
+    <title>Классификация SAM</title>
+    <rect x="598" y="114" width="164" height="70" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="680.0" y="144.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="680.0" y="144.95">Классификация</tspan>
+      <tspan x="680.0" y="164.95">SAM</tspan>
+    </text>
+  </g>
+  <g id="node-N">
+    <title>Шумоподавление N2N4M</title>
+    <rect x="598" y="320" width="164" height="68" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="680.0" y="349.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="680.0" y="349.95">Шумоподавление</tspan>
+      <tspan x="680.0" y="369.95">N2N4M</tspan>
+    </text>
+  </g>
+  <g id="node-L">
+    <title>Классификация LWNet</title>
+    <rect x="598" y="521" width="164" height="68" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="680.0" y="550.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="680.0" y="550.95">Классификация</tspan>
+      <tspan x="680.0" y="570.95">LWNet</tspan>
+    </text>
+  </g>
+  <g id="node-M">
+    <title>Модуль сохранения исходных значений</title>
+    <rect x="787" y="305" width="145" height="98" stroke="#000" stroke-width="1.8" stroke-dasharray="7 4" fill="#B9E4FF"/>
+    <text x="859.5" y="330" text-anchor="middle" font-size="17"><tspan x="859.5" y="330">Модуль</tspan><tspan x="859.5" y="350">сохранения</tspan><tspan x="859.5" y="370">исходных</tspan><tspan x="859.5" y="390">значений</tspan></text>
+  </g>
+  <g id="node-A">
+    <title>Сравнительный анализ</title>
+    <rect x="960" y="320" width="151" height="68" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="1035.5" y="349.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="1035.5" y="349.95">Сравнительный</tspan>
+      <tspan x="1035.5" y="369.95">анализ</tspan>
+    </text>
+  </g>
+  <g id="node-V">
+    <title>Визуализация</title>
+    <rect x="1264" y="320" width="136" height="68" fill="white" stroke="black" stroke-width="1.7" />
+    <text x="1332.0" y="359.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="1332.0" y="359.95">Визуализация</tspan>
+    </text>
+  </g>
+  <g id="node-R">
+    <title>Хранилище ресурсов моделей</title>
+    <path d="M399 617 A179.5 8 0 0 1 758 617 V641 A179.5 8 0 0 1 399 641 Z" fill="white" stroke="black" stroke-width="1.7" />
+    <path d="M399 617 A179.5 8 0 0 0 758 617" fill="none" stroke="black" stroke-width="1.15" />
+    <text x="578.5" y="638.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="578.5" y="638.95">Хранилище ресурсов моделей</tspan>
+    </text>
+  </g>
+  <g id="node-O">
+    <title>Хранилище обработанных данных и результатов анализа</title>
+    <path d="M791 708 A162.0 8 0 0 1 1115 708 V758 A162.0 8 0 0 1 791 758 Z" fill="white" stroke="black" stroke-width="1.7" />
+    <path d="M791 708 A162.0 8 0 0 0 1115 708" fill="none" stroke="black" stroke-width="1.15" />
+    <text x="953.0" y="732.95" font-size="17" text-anchor="middle" fill="black">
+      <tspan x="953.0" y="732.95">Хранилище обработанных данных</tspan>
+      <tspan x="953.0" y="752.95">и результатов анализа</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "total_bytes": 14615803092,
+  "total_bytes": 14615861046,
   "files": [
     {
       "path": "LWNet/training/models/models_lw_3D.py",
@@ -84,8 +84,8 @@
     },
     {
       "path": "configs/pipelines/four_branches.json",
-      "size": 1213,
-      "sha256": "85b11c13459927aae007510211ef3bfe319491dfb808bc733c2ce4b9ff011c20"
+      "size": 1312,
+      "sha256": "b804b33f1f52b295dd60041f693a4b538ecf91d68836bfa0c3145dc1a7aff35d"
     },
     {
       "path": "configs/pipelines/pretrained_gpu_frt00019468_mtrdr.json",
@@ -1149,13 +1149,18 @@
     },
     {
       "path": "modules/cube_adapters/common.py",
-      "size": 8611,
-      "sha256": "ecb606e81a135835db053c351f70a0d79e739ee901b47d1f1ddbe16cb72f8bbf"
+      "size": 8753,
+      "sha256": "9c974eb829d52fa6069497e7a8b25f260ddf37ced90aeb1cca80d433a056388c"
+    },
+    {
+      "path": "modules/cube_adapters/lwnet_input.py",
+      "size": 2610,
+      "sha256": "648e7bf4978ba1f5340525c845b833faf643906d805cbf7c8715352f205e4eb0"
     },
     {
       "path": "modules/cube_adapters/neural.py",
-      "size": 9756,
-      "sha256": "584c5fac00c8ba7e883db8437d328e7dd684a94428f1e10fd83b98c24accf4a5"
+      "size": 9874,
+      "sha256": "fe1fab235e826004d3e265dfe8b89d2250ec9ded715f5881598001bd81c6f4b4"
     },
     {
       "path": "modules/cube_adapters/pretrained_n2n4m.py",
@@ -1164,13 +1169,13 @@
     },
     {
       "path": "modules/cube_adapters/salinas.py",
-      "size": 7829,
-      "sha256": "65b4b662367c39c611b3ee15c611b1502c7d6fbc15b9c9c3478690921fc4f270"
+      "size": 8857,
+      "sha256": "8584b4cb576a9765a42ce7fbec9dbde6313ba2243878d81e4fbe872d15f30a2b"
     },
     {
       "path": "modules/cube_adapters/sam.py",
-      "size": 7869,
-      "sha256": "b9d7d33212d257e137e612d9880f2c6b10c5d51db3b801c418f883d81a7ef3e0"
+      "size": 9932,
+      "sha256": "ca2fe6a86f01f52c5cbf19ec210857bed19592ce986737895c660c17c26eeacd"
     },
     {
       "path": "modules/data_preparation.py",
@@ -1189,8 +1194,8 @@
     },
     {
       "path": "modules/pipeline_config.py",
-      "size": 10041,
-      "sha256": "582b6d51398852cc47fe4dbb9683695e6ef7d6baf9093b51a3aa72db48eda555"
+      "size": 10545,
+      "sha256": "86a6caad3021d3a21e37d6be1b751854e43762dc26a8c2b4afd9e73149f35ce1"
     },
     {
       "path": "modules/pipeline_contracts.py",
@@ -1223,14 +1228,19 @@
       "sha256": "cd65692b18c467443cb0052d834e6cab4e816c82d2389e753b5cb2168d8a4eae"
     },
     {
+      "path": "modules/sam_input.py",
+      "size": 3350,
+      "sha256": "b979f1220571e685582557824c4172555d7d3b3fc4652fdb203eedc018113e8c"
+    },
+    {
       "path": "modules/validity.py",
       "size": 1111,
       "sha256": "f5cbda5a5fc494237c1bd449131798053faa2893d61f05d15a6a192c5f244984"
     },
     {
       "path": "modules/visualization_inputs.py",
-      "size": 12189,
-      "sha256": "b6eb9e0f105a1856cf1c2599f14607dccadb94bd5f73bafd7be6cdd6e6cb2aaa"
+      "size": 15382,
+      "sha256": "426aa3ce5633abb326cd6db7b6e694b547492c48c2931a15b37c626f3a4845e0"
     },
     {
       "path": "n2n4m-main/LICENSE",
@@ -1828,14 +1838,24 @@
       "sha256": "88e9d8fc1f0f3e58d2d752cb4ca2e65336780b80206a6d1cbebacae69e63994a"
     },
     {
+      "path": "tests/test_neural_adapters.py",
+      "size": 25508,
+      "sha256": "f15cde87ef69792a66cd7013bc2cbf9352179e5191107fec70cee1c4e4f7f9dc"
+    },
+    {
+      "path": "tests/test_pipeline_config.py",
+      "size": 9638,
+      "sha256": "1de3fd160933a3730d26fd9cf22d2c4452983ee872ef1dbd21f3f46db63c092a"
+    },
+    {
       "path": "tests/test_pipeline_contracts.py",
       "size": 12005,
       "sha256": "2bb581572ae874097a733f00714afb4ec3fa60d58bb575755505ff60680a6346"
     },
     {
       "path": "tests/test_pipeline_runner.py",
-      "size": 21285,
-      "sha256": "5e843f7405ff153a4d040ee634258cc30fb64f34c52ec6dc865be55a69e4df63"
+      "size": 22604,
+      "sha256": "fec2ed42718dfbef10d1c330006a3e946dbd0d9db161bbded27e83ae8522e102"
     },
     {
       "path": "tests/test_pretrained_n2n4m.py",
@@ -1844,13 +1864,18 @@
     },
     {
       "path": "tests/test_salinas_transfer.py",
-      "size": 3604,
-      "sha256": "425bc7051cd34be0276f40b9067e9e4aabb84284d93025c24b97c71b3d8d5d42"
+      "size": 4955,
+      "sha256": "6c8177b16a13e5813172b0dde197442a72db32ca6be6d7f627fcee3af65a679f"
     },
     {
       "path": "tests/test_sam_adapter.py",
-      "size": 7911,
-      "sha256": "ff02e94e708835719c410315be3e0178b15ac5994c03ddd6d1502e8b4443cab9"
+      "size": 10595,
+      "sha256": "bffbefd4c392de7d59a52840f56ca9ab479958b949c519a28f90cfba61660c90"
+    },
+    {
+      "path": "tests/test_sam_input.py",
+      "size": 3536,
+      "sha256": "acce8faa71844c1df7a5b3a91b63a064639e10d6c7bab03a563a79f23344ffcc"
     },
     {
       "path": "tests/test_whole_cube_analysis.py",
@@ -1859,8 +1884,8 @@
     },
     {
       "path": "tests/test_whole_cube_visualization.py",
-      "size": 9820,
-      "sha256": "fdb1e0f2cfe5975e7eabd7e5e9294829139cd594db48ea495b01ddc360dcd978"
+      "size": 10631,
+      "sha256": "48585acbc6c73d4223cc9bc08bac80123054e28b51b4e72e20b77e611e7ee366"
     }
   ]
 }

@@ -11,6 +11,7 @@ from modules.pipeline_contracts import (
 )
 from modules.resource_store import decode_contract, read_json, resolved_path, sha256_file, verify_ref
 from modules.run_store import read_run_manifest
+from modules.sam_input import mix_sam_input, preserved_l_channels
 
 
 def _reference(document):
@@ -78,6 +79,7 @@ class VisualizationInputs:
             require(isinstance(declared, dict) and set(declared) == completed, 'Incomplete branch taxonomy snapshot')
             self.taxonomies = {key: decode_contract(Taxonomy, value) for key, value in declared.items()}
         self.maps, self.reasons, self.classifications = {}, {}, {}
+        self.classifier_parameters = {}
         require(set(self.coverage) == set(self.outcomes), 'Coverage must retain all four branches')
         for branch in self.result.branches:
             key = branch.branch_id
@@ -101,6 +103,7 @@ class VisualizationInputs:
             require(reasons.shape == labels.shape and np.isin(reasons, [int(r) for r in RejectionReason]).all()
                     and np.array_equal(reasons == 0, predicted), 'Invalid rejection reasons')
             self.maps[key], self.reasons[key], self.classifications[key] = labels, reasons, result
+            self.classifier_parameters[key] = classification.get('parameters', {})
             self.recorded_cube(result.input_cube)  # Identity only; cube values are optional.
 
     def consume(self, ref, base, *, root=None):
@@ -144,6 +147,38 @@ class VisualizationInputs:
                 and recorded.shape == ref.shape and recorded.dtype == ref.dtype, 'Cube identity differs from inference registry')
         return path
 
+    def _spectrum_mixture(self, key, prepared, prepared_path, mappings):
+        """Reconstruct the recorded pre-classifier mixture from the pinned run inputs."""
+        if not key.endswith('_denoised'):
+            return None
+        parameters = self.classifier_parameters[key]
+        spec = parameters.get('sam' if key == 'sam_denoised' else 'spec', {})
+        alpha = spec.get('denoised_alpha', 1)
+        axis = prepared.spectral_axis
+        keep = None
+        if spec.get('preserve_l_3600_3900_nm', False):
+            keep = preserved_l_channels(axis.wavelengths_nm, axis.detectors)
+            require(np.asarray(axis.channel_indices)[keep].tolist() == parameters['preserved_source_channel_indices'],
+                    'Recorded preserved channels disagree with the prepared spectral axis')
+        if alpha == 1 and (keep is None or not keep.any()):
+            return None
+        original_ref = _reference(parameters['original_cube'])
+        require(original_ref == replace(prepared.cube, path=str(resolved_path(prepared.cube.path, prepared_path.parent))),
+                'Input mixture source differs from the prepared cube')
+        processed_ref = next((r for r in self.run_registry.values() if r.artifact_id == 'denoised_mask'), None)
+        require(isinstance(processed_ref, ArrayRef), 'Missing registered N2N4M processed mask')
+        arrays = []
+        for ref in (original_ref, processed_ref):
+            self.recorded_cube(ref)
+            array = np.load(self.consume(ref, self.run), mmap_mode='r', allow_pickle=False)
+            mappings.callback(array._mmap.close)
+            ref.validate_array(array)
+            require(array.shape == prepared.source_shape, 'Input mixture shape differs from the prepared cube')
+            arrays.append(array)
+        raw, processed = arrays
+        require(processed.dtype == bool, 'Expected boolean N2N4M processed mask')
+        return raw, processed, alpha, keep
+
     def dominant_spectrum(self, key):
         """Stream the actual branch input. Called only when spectra were requested."""
         result = self.classifications[key]
@@ -169,10 +204,24 @@ class VisualizationInputs:
                 mappings.callback(mask._mmap.close)
                 prepared.valid_samples.validate_array(mask)
                 require(cube.shape == prepared.source_shape and labels.shape == cube.shape[:2], 'Spectrum/map geometry mismatch')
+                mixture = self._spectrum_mixture(key, prepared, prepared_path, mappings)
+                mixture_parameters = {}
+                if mixture is not None:
+                    raw, processed, alpha, keep = mixture
+                    parameters = self.classifier_parameters[key]
+                    mixture_parameters = {'original_cube': parameters['original_cube'], 'denoised_alpha': alpha,
+                                          'preserved_source_channel_indices': parameters.get(
+                                              'preserved_source_channel_indices', [])}
                 totals, support = np.zeros(cube.shape[2]), np.zeros(cube.shape[2], dtype=np.int64)
                 for row in range(0, cube.shape[0], 16):
-                    block = cube[row:row + 16]
-                    selected = mask[row:row + 16] & (labels[row:row + 16] == dominant)[..., None] & np.isfinite(block)
+                    rows = slice(row, row + 16)
+                    block = cube[rows]
+                    if mixture is not None:
+                        bands = cube.shape[-1]
+                        block = mix_sam_input(raw[rows].reshape(-1, bands), block.reshape(-1, bands), alpha,
+                                              processed_mask=(processed[rows] & mask[rows]).reshape(-1, bands),
+                                              keep_original_channels=keep).reshape(block.shape)
+                    selected = mask[rows] & (labels[rows] == dominant)[..., None] & np.isfinite(block)
                     totals += np.where(selected, block, 0).sum(axis=(0, 1), dtype=np.float64)
                     support += selected.sum(axis=(0, 1))
             means = np.divide(totals, support, out=np.full(totals.shape, np.nan), where=support > 0)
@@ -180,6 +229,7 @@ class VisualizationInputs:
             verified = axis.metadata_status == 'verified'
             return {'status': 'completed', 'class_id': dominant, 'class_name': result.taxonomy.class_names[dominant],
                     'taxonomy': contract_dict(result.taxonomy), 'source_cube': contract_dict(cube_ref),
+                    **mixture_parameters,
                     'units': prepared.units, 'domain': prepared.domain,
                     'x': list(axis.wavelengths_nm if verified else axis.channel_indices),
                     'x_label': 'Длина волны, нм' if verified else 'Индекс канала (метаданные не подтверждены)',

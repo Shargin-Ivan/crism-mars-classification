@@ -4,11 +4,24 @@
 
 This student research project was carried out as part of a research training course (Russian: *учебно-исследовательская работа студентов*, УИРС). We tested whether denoising a hyperspectral image improves mineral classification when the models are applied to a different Martian scene.
 
-On the held-out Holden Crater image, the original N2N4M denoiser followed by the Spectral Angle Mapper (SAM) gave the highest accuracy: **87.16% across 20,090 labelled pixels**, compared with **83.85%** for SAM on the original cube. Fine-tuning N2N4M reduced the accuracy of this combination. LWNet on the original cube improved from 24.96% to 30.48% when training increased from 25 to 50 epochs per stage.
+In the original H100 runs on the held-out Holden Crater image, the original N2N4M denoiser followed by the Spectral Angle Mapper (SAM) gave the highest accuracy: **87.16% across 20,090 labelled pixels**, compared with **83.85%** for SAM on the original cube. Fine-tuning N2N4M reduced the accuracy of this combination. LWNet on the original cube improved from 24.96% to 30.48% when training increased from 25 to 50 epochs per stage.
 
 [Maps and metrics](results/README.md) · [Data for release v1.0.0](https://github.com/Shargin-Ivan/crism-mars-classification/releases/tag/v1.0.0) · [Training and execution guide in Russian](docs/RUN.md) · [Sources](docs/SOURCES.md)
 
-A boundary experiment using the same 50 + 50 weights increased raw-cube LWNet accuracy to 37.91%. After N2N4M it stayed at 3.98%. The tables below report the historical v1.0.0 runs. [Boundary maps, results and reproduction](results/holden_edges/README.en.md)
+## Paired full-cube runs on Holden Crater
+
+We tested a module that restores measured L-detector values between 3,600 nm (inclusive) and 3,900 nm (exclusive) after N2N4M. The original 440-channel grid stays intact. On this scene the module restores 41 channels.
+
+| Accuracy on 20,090 labels | Original cube | N2N4M | N2N4M with restoration |
+|---|---:|---:|---:|
+| SAM, 25 + 25 | 83.85% | 27.51% | **89.36%** |
+| SAM, 50 + 50 | 83.85% | 18.25% | 86.07% |
+| LWNet, 25 + 25 | 32.32% | 1.20% | 30.66% |
+| LWNet, 50 + 50 | **37.91%** | 3.98% | 28.05% |
+
+In the 25 + 25 run SAM with restoration corrected 1,372 errors and lost 266 correct answers relative to the original cube. LWNet recovered only part of the accuracy lost after denoising. We chose the interval using errors on Holden. The improvement over raw SAM did not carry over to validation regions in NF and UP.
+
+[Maps, pixel comparisons and limitations](results/holden_spectral/README.en.md) · [Download the experiment](https://github.com/Shargin-Ivan/crism-mars-classification/releases/download/v1.0.0/holden-spectral-v1.0.0.zip) · [LWNet boundary study](results/holden_edges/README.en.md)
 
 ## Data and processing
 
@@ -26,7 +39,7 @@ SAM uses 28 reference spectra from MICA and a fixed spectral-angle threshold of 
 
 Cube dimensions are rows × columns × spectral channels. For the two unlabelled scenes, the project reports coverage, rejection rates and agreement with SAM. The map files preserve numeric class IDs and include both the original class names and Russian display labels.
 
-## Results on Holden Crater
+## Original H100 results on Holden Crater
 
 Each table entry gives overall accuracy and macro-F1 on the same labelled area. A rejected prediction reduces recall for its reference class. The original LWNet predicts 16 terrestrial land-cover classes from Salinas, so mineral accuracy is undefined for that configuration. Its agreement with other partitions can be examined using the adjusted Rand index and normalized mutual information.
 
@@ -56,10 +69,10 @@ You can view the 36 published maps directly in the repository. To run inference 
 
 ```bash
 git lfs install
-git clone --branch v1.0.0 https://github.com/Shargin-Ivan/crism-mars-classification.git
+git clone --branch main https://github.com/Shargin-Ivan/crism-mars-classification.git
 cd crism-mars-classification
 git lfs pull
-gh release download v1.0.0 --dir delivery --skip-existing
+gh release download v1.0.0 --pattern "*.[0-9][0-9][0-9]" --dir delivery --skip-existing
 (cd delivery && sha256sum -c ../docs/DATA_PARTS.sha256)
 
 python3.11 -m venv .venv
@@ -73,15 +86,18 @@ python check_weights.py
 
 python infer.py --weights 50 --scene hymars_hc --check
 python infer.py --weights 50 --scene hymars_hc
+python infer.py --weights 25 --scene hymars_hc --preserve-l-band --paired-control
 ```
 
 The release contains 141 data parts (10.98 GB) and a checksum file. The restore command for LWNet retrieves the pinned upstream Salinas weights and model definition. Inference writes a new run under `outputs/50/hymars_hc/` and prints the HTML report path. Use `--weights standard` or `--weights 25` for the other configurations. The two other scene IDs are `frt00019468_mtrdr` and `hrl000120cd_mtrdr`.
+
+Use `--preserve-l-band` to restore the measured interval before both classifiers. Add `--paired-control` to save control predictions from the same N2N4M output under `control-maps/`. To check the saved results on CPU with NumPy, run `python results/holden_spectral/verify.py`.
 
 To repeat training on the H100, run `python run_experiment.py run` for the 25 + 25 campaign, followed by `python run_experiment_50.py run` for the independent 50 + 50 campaign. To run the latter directly with the archived baseline for comparison, use `python run_experiment_50.py run --frozen-reference`. On another compatible NVIDIA GPU, set `export CRISM_GPU_PROFILE=portable` before training. [Execution profiles and batch sizes](docs/RUN.md) · [Distributing the data](docs/PUBLISH.md)
 
 ## Hardware and measured runtime
 
-The experiments used one NVIDIA H100 NVL with 93.1 GiB of GPU memory visible to PyTorch, PyTorch 2.6.0+cu124 and CUDA runtime 12.4. The rented server was configured with a Xeon Gold 6448Y, 64 allocated CPU cores, 126 GB of advertised system RAM and a 75 GB disk. Peak process memory was not measured.
+The experiments used one NVIDIA H100 NVL with 99.94 GB of GPU memory visible to PyTorch, PyTorch 2.6.0+cu124 and CUDA runtime 12.4. The rented server was configured with a Xeon Gold 6448Y, 64 allocated CPU cores, 126 GB of advertised system RAM and a 75 GB disk. Peak process memory was not measured.
 
 | Operation on the H100 | Original weights | 25 + 25 epochs | 50 + 50 epochs |
 |---|---:|---:|---:|
@@ -93,7 +109,11 @@ The experiments used one NVIDIA H100 NVL with 93.1 GiB of GPU memory visible to 
 
 Including the baseline runs, training and post-training runs, the first campaign took 1 h 56 min 46 s. The second reused the archived baseline for comparison and took 2 h 43 min 16 s. These timings exclude software installation and data transfer. [Recorded times by step](results/timing.csv)
 
-For a workstation, the suggested starting configuration is one NVIDIA GPU with 24 GB of memory, eight CPU cores, 64 GB of RAM and 100 GB of free SSD space. At an assumed 25–50% of the measured H100 throughput, the three-cube run would take approximately 34–68 minutes with original weights or 70–140 minutes with fine-tuned weights. Training both models would take about 2.1–4.3 hours for 25 + 25 or 4.3–8.5 hours for 50 + 50. These are planning estimates. Measure several warmed-up epochs of each stage and representative image regions to refine them for a particular workstation. [Example 24 GB GPU specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/)
+**Local measurements.** On a GTX 1080 Ti the four primary maps with restoration took 37 min 18 s (25 + 25) and 35 min 20 s (50 + 50). [Analysis, plotting and paired controls](results/holden_spectral/timings.csv) were timed separately.
+
+The largest input takes 3.23 GB as float32. We suggest 16 GB of RAM for the cube, working copies and masks. Before inference, 1.30 GB of GPU memory was in use. PyTorch reserved up to 405 MB on subsets of three scenes. The combined estimate was about 1.70 GB before rounding. Allow 4 GB of GPU memory for inference with headroom for other processes and the whole cube.
+
+For N2N4M fine-tuning at a batch size of 64 spectra, the highest observed total was 5.80 GB, including 4.67 GB reserved by PyTorch. We suggest 6 GB under similar conditions. We have not established a minimum for training both networks end to end.
 
 ## Sources
 

@@ -17,6 +17,7 @@ from analysis.visualize_comparison import (
 from analysis.whole_cube import analyze_run
 from modules.pipeline_contracts import ArtifactRef, BRANCHES, ContractError, Taxonomy, VisualizationResult
 from modules.resource_store import decode_contract, read_json, sha256_file, verify_ref
+from modules.run_store import write_manifest
 from modules.visualization_inputs import open_visualization_inputs
 
 
@@ -96,6 +97,19 @@ class WholeCubeVisualizationTests(unittest.TestCase):
             self.assertEqual(values['allowed_edges'], [True, False, True])
         self.assertEqual(spectra['sam_denoised']['source_cube'], spectra['lwnet_denoised']['source_cube'])
         self.assertEqual(before, {p: sha256_file(p) for p in before})
+
+    def test_protected_denoised_spectra_use_the_branch_mixture(self):
+        config = read_json(self.fixture.config)
+        config['sam'].update(preserve_l_3600_3900_nm=True, denoised_alpha=.5)
+        config['lwnet']['preserve_l_3600_3900_nm'] = True
+        write_manifest(self.fixture.config, config)
+        _, analysis = self.report()
+        with open_visualization_inputs(analysis) as view:
+            for key, changed in [('sam_denoised', 1.025), ('lwnet_denoised', 1.05)]:
+                spectrum = view.dominant_spectrum(key)
+                np.testing.assert_allclose(spectrum['mean'], [changed, changed, 1., changed], atol=1e-6)
+                self.assertEqual(spectrum['preserved_source_channel_indices'], [2])
+            view.verify_unchanged()
 
     def test_no_gt_partial_sam_absence_still_visualizes_lwnet(self):
         run, analysis = self.report(absent_sam=True)

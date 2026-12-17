@@ -30,10 +30,12 @@
   "sam": {
     "threshold_radians": 0.15,
     "min_valid_bands": 2,
-    "min_valid_fraction": 0.5
+    "min_valid_fraction": 0.5,
+    "denoised_alpha": 1.0,
+    "preserve_l_3600_3900_nm": false
   },
   "n2n4m": {"batch_size": 1000},
-  "lwnet": {"patch_size": 19, "batch_size": 64, "border_policy": "reflect"},
+  "lwnet": {"patch_size": 19, "batch_size": 64, "border_policy": "reflect", "preserve_l_3600_3900_nm": false},
   "evaluation": {
     "ground_truth": null,
     "protocol": "fixed_roi_v1",

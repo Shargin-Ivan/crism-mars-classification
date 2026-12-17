@@ -1,0 +1,10 @@
+scene,version,axis_channels,good_channels,mica_supported_channels,measured_window_channels,processed_channels,processed_window_channels,processed_outside_window_channels,processed_window_samples
+hc,published,440,440,434,41,310,0,310,0
+hc,epochs25,440,440,434,41,440,41,399,823690
+hc,epochs50,440,440,434,41,440,41,399,823690
+nf,published,425,425,425,40,297,0,297,0
+nf,epochs25,425,425,425,40,425,40,385,56080
+nf,epochs50,425,425,425,40,425,40,385,56080
+up,published,432,432,432,43,300,0,300,0
+up,epochs25,432,432,432,43,432,43,389,149210
+up,epochs50,432,432,432,43,432,43,389,149210

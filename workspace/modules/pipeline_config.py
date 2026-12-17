@@ -77,11 +77,15 @@ class SamSpec:
     threshold_radians: float = 0.15
     min_valid_bands: int = 2
     min_valid_fraction: float = 0.5
+    denoised_alpha: float = 1.0
+    preserve_l_3600_3900_nm: bool = False
 
     def __post_init__(self):
         number(self.threshold_radians, 'threshold_radians', 0, 3.141592653589793)
         integer(self.min_valid_bands, 'min_valid_bands', 2)
         number(self.min_valid_fraction, 'min_valid_fraction', 0, 1)
+        number(self.denoised_alpha, 'denoised_alpha', 0, 1)
+        require(type(self.preserve_l_3600_3900_nm) is bool, 'preserve_l_3600_3900_nm must be boolean')
 
 
 @dataclass(frozen=True)
@@ -96,13 +100,15 @@ class N2N4MSpec:
 class LWNetSpec:
     patch_size: int = 19
     batch_size: int = 64
-    border_policy: str = 'bundle'
+    border_policy: str = 'reflect'
+    preserve_l_3600_3900_nm: bool = False
 
     def __post_init__(self):
         integer(self.patch_size, 'patch_size', 1)
         require(self.patch_size % 2 == 1, 'patch_size must be odd')
         integer(self.batch_size, 'LWNet batch_size', 1)
         require(self.border_policy in ('bundle', 'reflect', 'reject'), 'Unknown LWNet border_policy')
+        require(type(self.preserve_l_3600_3900_nm) is bool, 'preserve_l_3600_3900_nm must be boolean')
 
 
 @dataclass(frozen=True)
@@ -200,9 +206,10 @@ def config_from_dict(document, *, require_ready=False):
     for name in ('scene_manifest', 'taxonomy'):
         data[name] = _reference(data[name], name)
     for name, cls in _SECTIONS.items():
+        if name == 'sam' and isinstance(data[name], dict):
+            data[name] = {'denoised_alpha': 1.0, 'preserve_l_3600_3900_nm': False, **data[name]}
         if name == 'lwnet' and isinstance(data[name], dict):
-            # Earlier profiles always used the policy pinned in preprocessing.json.
-            data[name] = {'border_policy': 'bundle', **data[name]}
+            data[name] = {'border_policy': LWNetSpec.border_policy, 'preserve_l_3600_3900_nm': False, **data[name]}
         section = _object(data[name], cls, name)
         if name == 'resources':
             section = {k: _reference(v, f'resources.{k}') for k, v in section.items()}

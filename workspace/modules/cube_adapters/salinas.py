@@ -8,6 +8,7 @@ from modules.pipeline_contracts import RejectionReason as Reason, contract_dict,
 from modules.resource_store import ResourceStore, read_json, verify_ref
 from .common import (absolute_ref, check_classifier_input, compatible, inference_range,
                      output_directory, save_classification)
+from .lwnet_input import lwnet_input
 
 ARCHITECTURE = 'LWNet_3_Salinas_group4_v1'
 
@@ -26,17 +27,17 @@ def match_channels(source_nm, good, target_nm, tolerance):
     return np.where(matched, available[nearest], -1)
 
 
-def _extent_and_centers(view, mapping, threshold):
+def _extent_and_centers(cube, valid_samples, mapping, threshold):
     indices = mapping[mapping >= 0]
-    eligible = np.zeros(view.cube.shape[:2], dtype=bool)
+    eligible = np.zeros(cube.shape[:2], dtype=bool)
     empty = np.zeros_like(eligible)
     low, high = np.inf, -np.inf
     for start in range(0, len(eligible), 16):
         rows = slice(start, start + 16)
-        valid = view.valid_samples[rows][:, :, indices]
-        empty[rows] = ~view.valid_samples[rows].any(axis=2)
+        valid = valid_samples[rows][:, :, indices]
+        empty[rows] = ~valid_samples[rows].any(axis=2)
         eligible[rows] = valid.sum(axis=2) >= threshold
-        values = view.cube[rows][:, :, indices]
+        values = cube[rows][:, :, indices]
         low = min(low, float(np.min(values, where=valid, initial=np.inf)))
         high = max(high, float(np.max(values, where=valid, initial=-np.inf)))
     compatible(eligible.any(), 'insufficient_channels', 'No pixel has enough supported Salinas channels')
@@ -44,22 +45,23 @@ def _extent_and_centers(view, mapping, threshold):
     return low, high, eligible, empty
 
 
-def _padded_slab(view, mapping, low, high, start, stop, radius):
-    """Project once per row slab with a patch halo, normalize and zero-pad missing values."""
-    h, w = view.cube.shape[:2]
+def _padded_slab(cube, valid_samples, mapping, low, high, start, stop, radius, border_policy):
+    """Project measured neighbors once per slab; missing inputs stay zero after normalization."""
+    h, w = cube.shape[:2]
     a, b = max(0, start - radius), min(h, stop + radius)
     positions = np.flatnonzero(mapping >= 0)
     source = mapping[positions]
-    valid = view.valid_samples[a:b][:, :, source]
-    values = view.cube[a:b][:, :, source]
+    valid = valid_samples[a:b][:, :, source]
+    values = cube[a:b][:, :, source]
     normalized = np.zeros(values.shape, dtype=np.float32)
     np.subtract(values, low, where=valid, out=normalized)
     normalized /= (high - low)
-    block = np.zeros((stop - start + 2 * radius, w + 2 * radius, len(mapping)), dtype=np.float32)
-    offset = a - start + radius
-    inner = block[offset:offset+b-a, radius:radius+w]
-    inner[:, :, positions] = normalized
-    return block
+    del values, valid
+    projected = np.zeros((b - a, w, len(mapping)), dtype=np.float32)
+    projected[:, :, positions] = normalized
+    del normalized
+    padding = ((a - start + radius, stop + radius - b), (radius, radius), (0, 0))
+    return np.pad(projected, padding, mode='reflect' if border_policy == 'reflect' else 'constant')
 
 
 def _model(checkpoint, execution):
@@ -95,20 +97,37 @@ def classify_salinas(view, bundle_ref, resource_base, taxonomy, output_dir, *, b
                              target_waves, parameters['max_distance_nm'])
     minimum = parameters['min_center_bands']
     compatible((mapping >= 0).sum() >= minimum, 'insufficient_channels', 'Too few overlapping Salinas channels')
-    low, high, eligible, empty = _extent_and_centers(view, mapping, minimum)
     used = np.zeros(view.cube.shape[-1], dtype=bool)
     used[mapping[mapping >= 0]] = True
-    labels = np.full(eligible.shape, -1, dtype=np.int32)
-    reasons = np.where(empty, int(Reason.EMPTY_PIXEL), int(Reason.INSUFFICIENT_COVERAGE)).astype(np.uint8)
     radius = spec.patch_size // 2
-    with output_directory(output_dir, 'classification') as path, torch.inference_mode():
-        model = _model(verify_ref(bundle.weights, parent), execution)
+    border_policy = spec.border_policy
+    if border_policy == 'bundle':
+        require(parameters['missing_and_outside_spatial_image'] == 'zero_after_normalization',
+                'Unsupported native Salinas padding policy')
+        border_policy = 'zero_after_normalization'
+    patch_protocol = f'project_{spec.patch_size}px_transfer_diagnostic'
+    if spec.patch_size == 27 and border_policy == 'zero_after_normalization':
+        patch_protocol = 'upstream_preprocess_default'
+    with (
+        output_directory(output_dir, 'classification') as path,
+        lwnet_input(view, branch_id, spec, path) as (cube, input_parameters),
+        torch.inference_mode(),
+    ):
+        low, high, eligible, empty = _extent_and_centers(cube, view.valid_samples, mapping, minimum)
+        labels = np.full(eligible.shape, -1, dtype=np.int32)
+        reasons = np.where(empty, int(Reason.EMPTY_PIXEL), int(Reason.INSUFFICIENT_COVERAGE)).astype(np.uint8)
+        if border_policy == 'reject':
+            interior = np.zeros_like(eligible)
+            interior[radius:len(labels) - radius, radius:labels.shape[1] - radius] = True
+            reasons[eligible & ~interior] = int(Reason.PATCH_BORDER)
+            eligible &= interior
+        model = _model(verify_ref(bundle.weights, parent), execution) if eligible.any() else None
         for start in inference_range(len(labels), 16, f'Salinas {branch_id}', 'rows'):
             stop = min(start + 16, len(labels))
             rows, cols = np.nonzero(eligible[start:stop])
             if not len(rows):
                 continue
-            block = _padded_slab(view, mapping, low, high, start, stop, radius)
+            block = _padded_slab(cube, view.valid_samples, mapping, low, high, start, stop, radius, border_policy)
             patches = np.lib.stride_tricks.sliding_window_view(block, (spec.patch_size, spec.patch_size), axis=(0, 1))
             for offset in range(0, len(rows), spec.batch_size):
                 batch = slice(offset, offset + spec.batch_size)
@@ -125,7 +144,7 @@ def classify_salinas(view, bundle_ref, resource_base, taxonomy, output_dir, *, b
                                        'salinas_channel_to_source_index': mapping.tolist(),
                                        'matched_salinas_channels': int((mapping >= 0).sum()),
                                        'distinct_crism_channels': int(used.sum()),
+                                       'border_policy': border_policy,
                                        'min_center_bands': minimum, 'scene_min': low, 'scene_max': high,
-                                       'patch_protocol': ('upstream_preprocess_default' if spec.patch_size == 27
-                                                          else 'project_19px_transfer_diagnostic'),
-                                       'spec': contract_dict(spec), 'execution': contract_dict(execution)})
+                                       'patch_protocol': patch_protocol,
+                                       **input_parameters, 'execution': contract_dict(execution)})

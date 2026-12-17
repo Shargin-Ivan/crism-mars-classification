@@ -7,7 +7,7 @@ import numpy as np
 
 from modules.cube_adapters.common import open_prepared
 from modules.cube_adapters.neural import classify_lwnet
-from modules.cube_adapters.salinas import match_channels
+from modules.cube_adapters.salinas import _padded_slab, match_channels
 from modules.data_preparation import SceneManifest, prepare_scene
 from modules.pipeline_config import ExecutionSpec, LWNetSpec
 from modules.pipeline_contracts import ArtifactRef, ModelBundle, RejectionReason, SpectralAxis, contract_dict
@@ -49,14 +49,33 @@ class SalinasTransferTests(TestCase):
             resource = ArtifactRef('original', 'bundle.json', sha256_file(RESOURCES / 'bundle.json'))
             device = ExecutionSpec('cuda', True) if torch.cuda.is_available() else ExecutionSpec()
             with open_prepared(archive) as view:
-                for stage, patch in [('prepared', 19), ('denoised', 27)]:
+                for stage, patch, policy, effective in [('prepared', 19, 'reflect', 'reflect'),
+                                                        ('denoised', 27, 'bundle', 'zero_after_normalization'),
+                                                        ('prepared', 19, 'reject', 'reject')]:
                     branch = 'lwnet_original' if stage == 'prepared' else 'lwnet_denoised'
+                    output = work / (branch + '_' + policy)
                     result = classify_lwnet(replace(view, stage=stage), resource, RESOURCES, bundle.taxonomy,
-                                            work / branch, spec=LWNetSpec(patch, 2), execution=device, branch_id=branch)
-                    labels = np.load(work / branch / 'class_map.npy')
-                    why = np.load(work / branch / 'rejection_reason.npy')
+                                            output, spec=LWNetSpec(patch, 2, policy), execution=device, branch_id=branch)
+                    labels = np.load(output / 'class_map.npy')
+                    why = np.load(output / 'rejection_reason.npy')
                     self.assertEqual(result.taxonomy.taxonomy_id, 'salinas_aviris_land_cover')
-                    self.assertTrue(0 <= labels[0, 0] < 16)
+                    self.assertEqual(read_json(output / 'manifest.json')['parameters']['border_policy'], effective)
+                    if policy == 'reject':
+                        self.assertEqual(why[0, 0], RejectionReason.PATCH_BORDER)
+                        self.assertTrue((labels == -1).all())
+                    else:
+                        self.assertTrue(0 <= labels[0, 0] < 16)
+                        self.assertEqual(np.sum(labels >= 0), 1)
                     self.assertEqual(why[1, 0], RejectionReason.INSUFFICIENT_COVERAGE)
                     self.assertEqual(why[0, 1], RejectionReason.EMPTY_PIXEL)
-                    self.assertEqual(np.sum(labels >= 0), 1)
+
+    def test_slab_reflects_actual_scene_edges_and_keeps_missing_channels_zero(self):
+        cube = np.arange(21, dtype=np.float32).reshape(21, 1, 1)
+        valid = np.ones_like(cube, dtype=bool)
+        valid[4] = False
+        projected = np.concatenate([np.where(valid, cube / 20, 0), np.zeros_like(cube)], axis=2)
+        for policy, mode in [('reflect', 'reflect'), ('zero_after_normalization', 'constant')]:
+            expected = np.pad(projected, ((9, 9), (9, 9), (0, 0)), mode=mode)
+            for first, last in [(0, 16), (16, 21)]:
+                slab = _padded_slab(cube, valid, np.array([0, -1]), 0, 20, first, last, 9, policy)
+                np.testing.assert_array_equal(slab, expected[first:last + 18])
